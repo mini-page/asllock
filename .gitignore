@@ -1,0 +1,43 @@
+# .gitignore for acllock
+
+# PowerShell artifacts
+*.ps1xml
+*.psd1
+
+# Log files
+*.log
+
+# Backup files
+.acllock/
+*.acl.backup
+
+# IDE files
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test directories
+test/
+tests/
+acllock-test/
+
+# Build artifacts
+build/
+dist/
+*.zip
+*.tar.gz
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# User-specific settings
+config.local.json
