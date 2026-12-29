@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 
 <#
 .SYNOPSIS
@@ -33,7 +33,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('lock', 'unlock', 'status', 'backup', 'restore', 'tui', 'help', 'version')]
+    [ValidateSet('lock', 'unlock', 'status', 'backup', 'restore', 'auth', 'tui', 'help', 'version')]
     [string]$Command,
     
     [Parameter(Position = 1)]
@@ -47,7 +47,7 @@ param(
 )
 
 # Script metadata
-$script:Version = "1.0.0"
+$script:Version = "1.1.0"
 $script:ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 # Load modules
@@ -56,6 +56,7 @@ $script:ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 . "$script:ScriptRoot\core\state.ps1"
 . "$script:ScriptRoot\core\backup.ps1"
 . "$script:ScriptRoot\core\logger.ps1"
+. "$script:ScriptRoot\core\vault.ps1"
 
 # Initialize logger
 Initialize-Logger
@@ -76,6 +77,7 @@ function Show-Help {
     status <path>      Check lock status
     backup <path>      Backup current ACL state
     restore <path>     Restore ACL from backup
+    auth <action>      Manage optional password gate (status|enable|change|disable)
     tui                Launch interactive terminal UI
     help               Show this help message
     version            Show version information
@@ -129,6 +131,13 @@ if ($Command -eq 'tui') {
     exit 0
 }
 
+# Handle auth command (does not require Path)
+if ($Command -eq 'auth') {
+    $authAction = if ($Path -in @('status','enable','disable','change')) { $Path } else { 'status' }
+    Invoke-VaultAuthCommand -Action $authAction -Json:$Json
+    exit 0
+}
+
 # Validate command requires path
 if (!$Path) {
     Write-ColorOutput "Error: Path parameter is required for '$Command' command" -Color Red
@@ -153,9 +162,11 @@ if ($Command -in @('lock', 'unlock') -and !(Test-IsAdmin)) {
 try {
     switch ($Command) {
         'lock' {
+            if (-not $DryRun -and -not (Confirm-VaultAuth -Force:$Force)) { exit 1 }
             Invoke-Lock -Path $ResolvedPath -Recursive:$Recursive -DryRun:$DryRun -Force:$Force -Json:$Json -Note $Note
         }
         'unlock' {
+            if (-not $DryRun -and -not (Confirm-VaultAuth -Force:$Force)) { exit 1 }
             Invoke-Unlock -Path $ResolvedPath -Recursive:$Recursive -DryRun:$DryRun -Force:$Force -Json:$Json
         }
         'status' {

@@ -115,7 +115,7 @@
         <div class="h-16 flex items-center px-6 border-b border-slate-800">
             <i class="fa-solid fa-shield-halved text-win-accent text-xl mr-3"></i>
             <span class="font-bold text-lg tracking-tight">ASLLock</span>
-            <span class="ml-auto text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700">v1.0</span>
+            <span class="ml-auto text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700">v1.1</span>
         </div>
 
         <!-- Nav Links -->
@@ -144,6 +144,11 @@
                 <li>
                     <button onclick="switchTab('architecture')" class="nav-item w-full text-left px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all" data-target="architecture">
                         <i class="fa-solid fa-diagram-project w-6"></i> Architecture
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('secretjuice')" class="nav-item w-full text-left px-6 py-3 text-purple-400 hover:text-white hover:bg-purple-900/20 transition-all" data-target="secretjuice">
+                        <i class="fa-solid fa-syringe w-6"></i> TheSecretJuice
                     </button>
                 </li>
             </ul>
@@ -202,7 +207,7 @@
                 </div>
 
                 <!-- Warning Box -->
-                <div class="border-l-4 border-win-warn bg-win-warn/10 p-4 rounded-r mb-12">
+                <div class="border-l-4 border-win-warn bg-win-warn/10 p-4 rounded-r mb-8">
                     <div class="flex">
                         <div class="flex-shrink-0">
                             <i class="fa-solid fa-triangle-exclamation text-win-warn"></i>
@@ -213,6 +218,21 @@
                             </p>
                         </div>
                     </div>
+                </div>
+
+                <!-- TheSecretJuice Promo Banner -->
+                <div class="bg-gradient-to-r from-purple-900/40 via-win-panel to-blue-900/30 border border-purple-500/40 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-purple-500/20 text-purple-300 text-xs font-bold px-2 py-0.5 rounded uppercase">Ecosystem</span>
+                            <span class="text-xs text-slate-400 font-mono">PowerShell 7+ Steroid Suite</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">Supercharge your terminal with <span class="text-purple-400">TheSecretJuice</span></h3>
+                        <p class="text-sm text-slate-400">ASLLock plugs directly into TheSecretJuice alongside <code class="text-purple-300">zoxide</code>, <code class="text-purple-300">eza</code>, <code class="text-purple-300">fzf</code>, <code class="text-purple-300">git-enhance</code>, and optional <code class="text-purple-300">WinBatched</code> packs.</p>
+                    </div>
+                    <button onclick="switchTab('secretjuice')" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-lg font-medium text-sm whitespace-nowrap transition-colors shadow">
+                        Explore TheSecretJuice <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
                 </div>
             </section>
 
@@ -410,6 +430,55 @@ iwr https://raw.githubusercontent.com/mini-page/asllock/main/install.ps1 | iex</
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: THESECRETJUICE -->
+            <section id="secretjuice" class="tab-content hidden max-w-5xl mx-auto animate-fade-in">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-purple-500/20 text-purple-300 text-xs font-bold px-2.5 py-1 rounded uppercase">Plugin Ecosystem</span>
+                    <span class="bg-slate-800 text-slate-400 text-xs px-2.5 py-1 rounded font-mono">Zero-Bloat Lazy Loader</span>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-4 border-b border-slate-800 pb-4">
+                    <i class="fa-solid fa-syringe text-purple-400 mr-2"></i> TheSecretJuice Integration
+                </h2>
+                <p class="text-slate-400 mb-8 leading-relaxed">
+                    ASLLock works completely standalone, and also integrates natively as a lazy-loaded plugin inside <strong class="text-white">TheSecretJuice</strong> — a fast, portable PowerShell 7+ steroid plugin system.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-win-panel p-6 rounded-xl border border-slate-800">
+                        <h3 class="text-lg font-bold text-white mb-2"><i class="fa-solid fa-bolt text-yellow-400 mr-2"></i> One-Command Steroid Loader</h3>
+                        <p class="text-sm text-slate-400 mb-4">Load the full suite with a terminal progress bar, or load individual modules on demand.</p>
+                        <pre class="bg-win-dark p-3 rounded font-mono text-xs text-green-400 overflow-x-auto">run steroid              # Load all plugins + utilities
+run steroid acllock nav  # Load specific modules only
+juice-help               # Structured TUI command hub
+juice-help -Interactive  # fzf TUI module picker</pre>
+                    </div>
+
+                    <div class="bg-win-panel p-6 rounded-xl border border-slate-800">
+                        <h3 class="text-lg font-bold text-white mb-2"><i class="fa-solid fa-layer-group text-purple-400 mr-2"></i> Modular &amp; Optional Packs</h3>
+                        <p class="text-sm text-slate-400 mb-4">Core stays lightweight; heavy or batch packs like <code class="text-purple-300">WinBatched</code> stay optional until you opt in.</p>
+                        <pre class="bg-win-dark p-3 rounded font-mono text-xs text-cyan-400 overflow-x-auto">lbig +10                 # Files &gt; 10 MB
+lbig -5                  # Files &lt; 5 MB
+acllock auth enable      # Credential Manager password gate
+run steroid winbatched   # Optional WinBatched pack</pre>
+                    </div>
+                </div>
+
+                <div class="bg-win-panel border border-purple-500/30 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-white font-bold mb-1">Get TheSecretJuice</h4>
+                        <p class="text-sm text-slate-400 font-mono">git clone https://github.com/mini-page/TheSecretJuice.git</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="copyToClipboard('git clone https://github.com/mini-page/TheSecretJuice.git')" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded text-sm font-medium transition-colors">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy Clone
+                        </button>
+                        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded text-sm font-medium transition-colors">
+                            GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                        </a>
                     </div>
                 </div>
             </section>

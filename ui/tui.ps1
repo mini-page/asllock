@@ -1,10 +1,11 @@
-# Terminal UI main module
+﻿# Terminal UI main module
 
 . "$PSScriptRoot\..\core\acl.ps1"
 . "$PSScriptRoot\..\core\validate.ps1"
 . "$PSScriptRoot\..\core\state.ps1"
 . "$PSScriptRoot\..\core\backup.ps1"
 . "$PSScriptRoot\..\core\logger.ps1"
+. "$PSScriptRoot\..\core\vault.ps1"
 . "$PSScriptRoot\draw.ps1"
 
 function Start-TUI {
@@ -35,6 +36,7 @@ function Start-TUI {
             "Status" { Show-Status }
             "Backup" { Show-Backup }
             "Restore" { Show-Restore }
+            "Auth" { Show-AuthSettings }
             "Help" { Show-Help }
             "Exit" { return }
         }
@@ -52,6 +54,7 @@ function Show-MainMenu {
         @{ Key = "5"; Label = "Check Status" }
         @{ Key = "6"; Label = "Backup ACL" }
         @{ Key = "7"; Label = "Restore ACL" }
+        @{ Key = "P"; Label = "Password Gate (Vault)"; Color = "Yellow" }
         @{ Key = "H"; Label = "Help & Emergency Recovery"; Color = "Cyan" }
         @{ Key = "Q"; Label = "Quit"; Color = "Red" }
     ) -Footer "Select an option..."
@@ -70,6 +73,7 @@ function Show-MainMenu {
         "5" { Set-AppState -Screen "Status" }
         "6" { Set-AppState -Screen "Backup" }
         "7" { Set-AppState -Screen "Restore" }
+        "P" { Set-AppState -Screen "Auth" }
         "H" { Set-AppState -Screen "Help" }
         "Q" { Set-AppState -Screen "Exit" }
         default {
@@ -290,6 +294,28 @@ function Show-Status {
     Set-AppState -Screen "Menu"
 }
 
+function Show-AuthSettings {
+    Clear-Screen
+    Write-Host ""
+    Write-ColorOutput "  🔐 PASSWORD GATE (WINDOWS CREDENTIAL MANAGER)" -Color Cyan
+    Write-Host ""
+    Invoke-VaultAuthCommand -Action status
+    Write-Host ""
+    Write-Host "  1. Enable Password Gate" -ForegroundColor Gray
+    Write-Host "  2. Change Password" -ForegroundColor Gray
+    Write-Host "  3. Disable Password Gate" -ForegroundColor Gray
+    Write-Host "  B. Back to Main Menu" -ForegroundColor Gray
+    Write-Host ""
+    Write-Host "  > " -NoNewline
+    $opt = Read-Host
+    switch ($opt.ToUpper()) {
+        "1" { Invoke-VaultAuthCommand -Action enable; Read-KeyPress }
+        "2" { Invoke-VaultAuthCommand -Action change; Read-KeyPress }
+        "3" { Invoke-VaultAuthCommand -Action disable; Read-KeyPress }
+    }
+    Set-AppState -Screen "Menu"
+}
+
 function Show-Backup {
     Clear-Screen
     Write-Host ""
@@ -405,5 +431,27 @@ function Show-Help {
     Write-Host ""
     
     Read-KeyPress
+    Set-AppState -Screen "Menu"
+}
+
+function Show-AuthSettings {
+    Clear-Screen
+    Write-Host ""
+    Write-ColorOutput "  🔐 PASSWORD GATE (WINDOWS CREDENTIAL MANAGER)" -Color Cyan
+    Write-Host ""
+    Invoke-VaultAuthCommand -Action status
+    Write-Host ""
+    Write-Host "  1. Enable Password Gate" -ForegroundColor Gray
+    Write-Host "  2. Change Password" -ForegroundColor Gray
+    Write-Host "  3. Disable Password Gate" -ForegroundColor Gray
+    Write-Host "  B. Back to Main Menu" -ForegroundColor Gray
+    Write-Host ""
+    Write-Host "  > " -NoNewline
+    $opt = Read-Host
+    switch ($opt.ToUpper()) {
+        "1" { Invoke-VaultAuthCommand -Action enable; Read-KeyPress }
+        "2" { Invoke-VaultAuthCommand -Action change; Read-KeyPress }
+        "3" { Invoke-VaultAuthCommand -Action disable; Read-KeyPress }
+    }
     Set-AppState -Screen "Menu"
 }
